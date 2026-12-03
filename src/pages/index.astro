@@ -9,7 +9,6 @@ const pillars = [
   ['devices.png', 'Mobile and PC', 'Android today, with PC and more platforms on the way.', 'c4'],
 ];
 const soon = [
-  ['Project 2', 'c2', 'placeholders/puzzle.svg'],
   ['Project 3', 'c3', 'placeholders/rocket.svg'],
   ['Project 4', 'c4', 'placeholders/brush.svg'],
 ];
@@ -52,11 +51,29 @@ const soon = [
             <li>Learn animals and where they live</li>
             <li>Stars, streaks and a cosy storybook feel</li>
           </ul>
-          <span class="btn orange">In internal testing on Android</span>
+          <a class="btn orange" href="#test">Join the internal test</a>
         </div>
         <div class="strip">
           {chapters.map((c) => (<img src={`${base}scenes/${c}.jpg`} alt="" loading="lazy" />))}
         </div>
+      </article>
+
+      <article class="next-game">
+        <img class="cover" src={`${base}timun/cover.jpg`} alt="Timun Mas running along a forest path with the green giant Buto Ijo chasing her" loading="lazy" />
+        <span class="pill">Under development</span>
+        <h3>Timun Mas dan Buto Ijo</h3>
+        <p>An endless runner for Android, inspired by the folktale from Central Java. Timun Mas, a brave girl born from a golden cucumber, runs for her life while the green giant Buto Ijo chases her.</p>
+        <ul>
+          <li>Jump, slide and dash past logs, spikes and falling rocks</li>
+          <li>Collect rambutans to charge a dash that smashes obstacles</li>
+          <li>Run through the Forest Edge, Riverbank, Deep Forest and Buto Ijo's Trail</li>
+          <li>Spend coins on upgrades such as a starting shield or a longer dash</li>
+          <li>Read the tale in a ten-page illustrated story</li>
+        </ul>
+        <div class="story-strip">
+          {['02','06','07','10'].map((n) => (<img src={`${base}timun/story_${n}.jpg`} alt="" loading="lazy" />))}
+        </div>
+        <p>The game is in development now. Follow our <a href={`${base}news/`}>news page</a> for updates.</p>
       </article>
 
       <div class="soon">
@@ -70,6 +87,30 @@ const soon = [
       </div>
     </section>
 
+    <section id="test" class="block">
+      <div class="signup">
+        <h2>Join the Paper Zoo test</h2>
+        <p>Help us test Paper Zoo on Android before release. Leave your details and we will send you an invite.</p>
+        <form id="tester-form" action="https://docs.google.com/forms/d/e/1FAIpQLSc8_jPTy89w3nkw_76U-kp-CUZDxrmPGQJXegrej1Bx4gmClg/formResponse" method="post" target="tester-frame">
+          <label>Name or nickname
+            <input type="text" name="entry.824112210" autocomplete="nickname" maxlength="80" required />
+          </label>
+          <label>Google account email
+            <input type="email" name="entry.451440888" autocomplete="email" maxlength="120" required />
+            <small>Use the Gmail address signed in to Google Play on your Android device.</small>
+          </label>
+          <label class="consent">
+            <input type="checkbox" name="entry.692398482" value="Yes" required />
+            <span>I agree to Wayae Studios using these details to invite me to the test and contact me about it. See our <a href={`${base}privacy/`}>Privacy Policy</a>.</span>
+          </label>
+          <button type="submit" class="btn pink">Sign me up</button>
+        </form>
+        <p id="tester-thanks" role="status" hidden>Thanks! Your sign-up has been sent. We will email you an invite.</p>
+        <p class="alt">Form not working? <a href="https://forms.gle/TchdGucx5ZAacxB17">Open it in Google Forms</a>.</p>
+        <iframe name="tester-frame" id="tester-frame" title="Form submission" hidden></iframe>
+      </div>
+    </section>
+
     <section id="contact" class="block center">
       <div class="contact">
         <h2>Let us play together</h2>
@@ -79,4 +120,17 @@ const soon = [
     </section>
   </main>
 
+  <script is:inline>
+    (function () {
+      var form = document.getElementById('tester-form');
+      var sent = false;
+      form.addEventListener('submit', function () { sent = true; });
+      document.getElementById('tester-frame').addEventListener('load', function () {
+        if (!sent) return;
+        sent = false;
+        form.hidden = true;
+        document.getElementById('tester-thanks').hidden = false;
+      });
+    })();
+  </script>
 </Base>

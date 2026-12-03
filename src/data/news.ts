@@ -3,6 +3,17 @@ export interface Post { slug: string; date: string; title: string; summary: stri
 // Newest first. Add a new entry here to publish an article.
 export const posts: Post[] = [
   {
+    slug: 'timun-mas-in-development',
+    date: '2026-12-03',
+    title: 'Timun Mas dan Buto Ijo is in development',
+    summary: 'Our next game is inspired by a well-loved Indonesian folktale.',
+    body: [
+      'We are working on a new game, Timun Mas dan Buto Ijo, inspired by the Indonesian folktale of a brave girl born from a golden cucumber and the green giant who comes to claim her.',
+      'It is an endless runner for Android. You jump, slide and dash to stay ahead of Buto Ijo, collect rambutans to charge your dash, and spend coins on upgrades. A ten-page illustrated story tells the tale.',
+      'It is still under development. We will share more here as the game takes shape.',
+    ],
+  },
+  {
     slug: 'paper-zoo-internal-testing',
     date: '2026-11-23',
     title: 'Paper Zoo is now in internal testing',
