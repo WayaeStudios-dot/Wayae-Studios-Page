@@ -58,22 +58,17 @@ const soon = [
         </div>
       </article>
 
-      <article class="next-game">
-        <img class="cover" src={`${base}timun/cover.jpg`} alt="Timun Mas running along a forest path with the green giant Buto Ijo chasing her" loading="lazy" />
-        <span class="pill">Under development</span>
-        <h3>Timun Mas dan Buto Ijo</h3>
-        <p>An endless runner for Android, inspired by the folktale from Central Java. Timun Mas, a brave girl born from a golden cucumber, runs for her life while the green giant Buto Ijo chases her.</p>
-        <ul>
-          <li>Jump, slide and dash past logs, spikes and falling rocks</li>
-          <li>Collect rambutans to charge a dash that smashes obstacles</li>
-          <li>Run through the Forest Edge, Riverbank, Deep Forest and Buto Ijo's Trail</li>
-          <li>Spend coins on upgrades such as a starting shield or a longer dash</li>
-          <li>Read the tale in a ten-page illustrated story</li>
-        </ul>
-        <div class="story-strip">
-          {['02','06','07','10'].map((n) => (<img src={`${base}timun/story_${n}.jpg`} alt="" loading="lazy" />))}
+      <article class="featured next-game">
+        <div class="f-art">
+          <img class="cover" src={`${base}timun/cover.jpg`} alt="Timun Mas running from the green giant Buto Ijo" loading="lazy" />
         </div>
-        <p>The game is in development now. Follow our <a href={`${base}news/`}>news page</a> for updates.</p>
+        <div class="f-body">
+          <span class="pill">Under development</span>
+          <h3>Timun Mas dan Buto Ijo</h3>
+          <p>Run, Timun Mas, run! The giant Buto Ijo is right behind you. Jump over logs, slide under vines and dash through the forest in our new runner inspired by a beloved Indonesian folktale.</p>
+          <p>Think you can outrun a giant? Come along for the adventure!</p>
+          <a class="btn orange" href={`${base}news/`}>Follow the adventure</a>
+        </div>
       </article>
 
       <div class="soon">
