@@ -24,6 +24,10 @@ const fmt = (d: string) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB'
         const [name, caption] = block.slice(4).split('|');
         return <figure class="visual diagram"><div set:html={diagram(name)} />{caption && <figcaption>{caption}</figcaption>}</figure>;
       }
+      if (block.startsWith('img:')) {
+        const [file, caption] = block.slice(4).split('|');
+        return <figure class="visual"><img class="wide" src={`${base}${file}`} alt={caption ?? ''} loading="lazy" />{caption && <figcaption>{caption}</figcaption>}</figure>;
+      }
       if (block.startsWith('gallery:')) {
         const [list, caption] = block.slice(8).split('|');
         const files = list.split(',');

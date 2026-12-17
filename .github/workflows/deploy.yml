@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '0 1 * * *' # daily rebuild so dated posts go live on time
 permissions:
   contents: read
   pages: write
