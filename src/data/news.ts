@@ -1,7 +1,11 @@
-export interface Post { slug: string; date: string; title: string; summary: string; body: string[]; }
+import { paperZooHowItWorks } from './posts/paper-zoo-how-it-works';
+
+// Body items are paragraphs. A line starting with "## " becomes a heading.
+export interface Post { slug: string; date: string; title: string; summary: string; image?: string; body: string[]; }
 
 // Newest first. Add a new entry here to publish an article.
 export const posts: Post[] = [
+  paperZooHowItWorks,
   {
     slug: 'timun-mas-in-development',
     date: '2026-12-03',
